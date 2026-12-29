@@ -33,8 +33,8 @@ class LLMSettings:
 
 
 def config_root() -> Path:
-    """配置根目录：当前工作目录（.env 从运行命令时所在的目录读取）。"""
-    return Path.cwd()
+    """配置根目录：当前工作目录（.env 从运行命令时所在的目录读取）；resolve 以展开 Windows 8.3 短路径。"""
+    return Path.cwd().resolve()
 
 
 def _clean(value: str | None) -> str:
